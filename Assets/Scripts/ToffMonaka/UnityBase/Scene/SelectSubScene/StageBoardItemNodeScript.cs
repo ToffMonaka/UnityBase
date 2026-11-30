@@ -14,7 +14,7 @@ namespace UnityBase.Scene.SelectSubScene {
  */
 public class StageBoardItemNodeScriptCreateDesc : ToffMonaka.Tml.Scene.NodeScriptCreateDesc
 {
-    public string name = "";
+    public System.Func<StageBoardItemNodeScript, string> onGetName = null;
     public System.Action<StageBoardItemNodeScript> onClick = null;
 }
 
@@ -27,6 +27,7 @@ public class StageBoardItemNodeScript : ToffMonaka.Tml.Scene.NodeScript
 
     public new StageBoardItemNodeScriptCreateDesc createDesc{get; private set;} = null;
 
+    private System.Func<StageBoardItemNodeScript, string> _onGetName = null;
     private System.Action<StageBoardItemNodeScript> _onClick = null;
 
     /**
@@ -69,9 +70,10 @@ public class StageBoardItemNodeScript : ToffMonaka.Tml.Scene.NodeScript
             return (-1);
         }
 
+        this._onGetName = this.createDesc.onGetName;
         this._onClick = this.createDesc.onClick;
 
-        this._nameText.SetText(this.createDesc.name);
+        this.ResetText();
 
         return (0);
     }
@@ -121,6 +123,16 @@ public class StageBoardItemNodeScript : ToffMonaka.Tml.Scene.NodeScript
     protected override void _OnClose()
     {
         base._OnClose();
+
+        return;
+    }
+
+    /**
+     * @brief ResetText関数
+     */
+    public void ResetText()
+    {
+        this._nameText.SetText(this._onGetName(this));
 
         return;
     }

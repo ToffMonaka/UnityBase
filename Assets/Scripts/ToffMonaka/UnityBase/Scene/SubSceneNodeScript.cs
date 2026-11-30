@@ -4,6 +4,7 @@
  */
 
 using UnityEngine;
+using ToffMonaka.UnityBase.Data;
 using ToffMonaka.UnityBase.Scene.VirtualGamePad;
 using ToffMonaka.UnityBase.Scene.SideMenu;
 using ToffMonaka.UnityBase.Scene.CoverSystem;
@@ -23,6 +24,7 @@ public class SubSceneNodeScriptCreateDesc : ToffMonaka.Tml.Scene.SubSceneNodeScr
  */
 public abstract class SubSceneNodeScript : ToffMonaka.Tml.Scene.SubSceneNodeScript
 {
+    [SerializeField] private GameObject _uiMarginNode = null;
     [SerializeField] private VirtualGamePadNodeScript _virtualGamePadNodeScript = null;
     [SerializeField] private SideMenuNodeScript _sideMenuNodeScript = null;
     [SerializeField] private DialogSystemNodeScript _dialogSystemNodeScript = null;
@@ -37,6 +39,20 @@ public abstract class SubSceneNodeScript : ToffMonaka.Tml.Scene.SubSceneNodeScri
     protected override ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE _OnGetScriptType()
     {
         return ((ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE)SceneUtil.SCRIPT_TYPE.SUB_SCENE_NODE);
+    }
+
+    /**
+     * @brief _OnGetScriptNotifyTypeArray関数
+     * @return script_notify_type_ary (script_notify_type_array)
+     */
+    protected override ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE[] _OnGetScriptNotifyTypeArray()
+    {
+        ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE[] script_notify_type_ary = {
+            (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.LANGUAGE_TYPE_UPDATE,
+            (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.UI_MARGIN_UPDATE
+        };
+
+        return (script_notify_type_ary);
     }
 
     /**
@@ -69,6 +85,8 @@ public abstract class SubSceneNodeScript : ToffMonaka.Tml.Scene.SubSceneNodeScri
         if (base._OnCreate() < 0) {
             return (-1);
         }
+
+        this._ResetText();
 
         // VirtualGamePadNodeScript Create
         if (this._virtualGamePadNodeScript != null) {
@@ -195,6 +213,41 @@ public abstract class SubSceneNodeScript : ToffMonaka.Tml.Scene.SubSceneNodeScri
 
         base._OnClosed();
 
+        return;
+    }
+
+    /**
+     * @brief _OnNotifyFromManager関数
+     * @param notify_type (notify_type)
+     */
+    protected override void _OnNotifyFromManager(ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE notify_type)
+    {
+        base._OnNotifyFromManager(notify_type);
+
+		switch (notify_type) {
+		case (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.UI_MARGIN_UPDATE: {
+            var rect_transform = this._uiMarginNode.GetComponent<RectTransform>();
+
+            rect_transform.offsetMin = new Vector2(DataUtil.systemConfigFile.data.graphicUiMarginLeft, DataUtil.systemConfigFile.data.graphicUiMarginBottom);
+            rect_transform.offsetMax = new Vector2(-DataUtil.systemConfigFile.data.graphicUiMarginRight, -DataUtil.systemConfigFile.data.graphicUiMarginTop);
+
+			break;
+		}
+		case (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.LANGUAGE_TYPE_UPDATE: {
+            this._ResetText();
+
+			break;
+		}
+		}
+
+        return;
+    }
+
+    /**
+     * @brief _ResetText関数
+     */
+    protected virtual void _ResetText()
+    {
         return;
     }
 

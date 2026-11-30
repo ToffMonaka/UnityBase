@@ -7,7 +7,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using TMPro;
 using DG.Tweening;
-using ToffMonaka.UnityBase.Data;
 using ToffMonaka.UnityBase.Scene.SelectSubScene;
 using ToffMonaka.UnityBase.Scene.CoverSystem;
 
@@ -26,10 +25,11 @@ public class TitleSubSceneNodeScriptCreateDesc : SubSceneNodeScriptCreateDesc
 public class TitleSubSceneNodeScript : SubSceneNodeScript
 {
     [SerializeField] private TMP_Text _startButtonNameText = null;
-    [SerializeField] private TMP_Text _debugNameText = null;
     [SerializeField] private TMP_Text _companyNameText = null;
     [SerializeField] private TMP_Text _versionNameText = null;
-    [SerializeField] private GameObject _uiMarginNode = null;
+    [SerializeField] private GameObject _debugInfoNode = null;
+    [SerializeField] private TMP_Text _debugInfoNameText = null;
+    [SerializeField] private TMP_Text _debugInfoResolutionText = null;
 
     public new TitleSubSceneNodeScriptCreateDesc createDesc{get; private set;} = null;
 
@@ -40,19 +40,6 @@ public class TitleSubSceneNodeScript : SubSceneNodeScript
     protected override ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE _OnGetScriptType()
     {
         return ((ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE)SceneUtil.SCRIPT_TYPE.TITLE_SUB_SCENE_NODE);
-    }
-
-    /**
-     * @brief _OnGetScriptNotifyTypeArray関数
-     * @return script_notify_type_ary (script_notify_type_array)
-     */
-    protected override ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE[] _OnGetScriptNotifyTypeArray()
-    {
-        ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE[] script_notify_type_ary = {
-            (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.UI_MARGIN_UPDATE
-        };
-
-        return (script_notify_type_ary);
     }
 
     /**
@@ -86,9 +73,7 @@ public class TitleSubSceneNodeScript : SubSceneNodeScript
             return (-1);
         }
 
-        this._debugNameText.gameObject.SetActive(Util.GetDebugFlag());
-        this._companyNameText.SetText(Util.PROJECT.COMPANY_NAME);
-        this._versionNameText.SetText("Version " + Util.PROJECT.VERSION_NAME);
+        this._debugInfoNode.SetActive(Util.GetDebugFlag());
 
         return (0);
     }
@@ -197,23 +182,17 @@ public class TitleSubSceneNodeScript : SubSceneNodeScript
     }
 
     /**
-     * @brief _OnNotifyFromManager関数
-     * @param notify_type (notify_type)
+     * @brief _ResetText関数
      */
-    protected override void _OnNotifyFromManager(ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE notify_type)
+    protected override void _ResetText()
     {
-        base._OnNotifyFromManager(notify_type);
+        this._companyNameText.SetText(Util.PROJECT.COMPANY_NAME);
+        this._versionNameText.SetText("Version " + Util.PROJECT.VERSION_NAME);
 
-		switch (notify_type) {
-		case (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.UI_MARGIN_UPDATE: {
-            var rect_transform = this._uiMarginNode.GetComponent<RectTransform>();
-
-            rect_transform.offsetMin = new Vector2(DataUtil.systemConfigFile.data.graphicUiMarginLeft, DataUtil.systemConfigFile.data.graphicUiMarginBottom);
-            rect_transform.offsetMax = new Vector2(-DataUtil.systemConfigFile.data.graphicUiMarginRight, -DataUtil.systemConfigFile.data.graphicUiMarginTop);
-
-			break;
-		}
-		}
+        if (Util.GetDebugFlag()) {
+            this._debugInfoNameText.SetText("Debug Info");
+            this._debugInfoResolutionText.SetText("{0}x{1}", Screen.width, Screen.height);
+        }
 
         return;
     }

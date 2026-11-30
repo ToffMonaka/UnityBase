@@ -80,15 +80,16 @@ public class StageBoardNodeScript : BoardNodeScript
 
         this._onOpenStage = this.createDesc.onOpenStage;
 
-        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.STAGE));
-
         this._itemNodeScript.gameObject.SetActive(false);
 
         {// Test2D ItemNodeScript Create
             var script = GameObject.Instantiate(this._itemNodeScript.gameObject, this._itemNodeScript.gameObject.transform.parent).GetComponent<StageBoardItemNodeScript>();
             var script_create_desc = new StageBoardItemNodeScriptCreateDesc();
 
-            script_create_desc.name = DataUtil.GetText(DataUtil.MST_TEXT_ID.TEST_2D);
+            script_create_desc.onGetName = (owner) =>
+            {
+                return (DataUtil.GetText(DataUtil.MST_TEXT_ID.TEST_2D));
+            };
             script_create_desc.onClick = (owner) =>
             {
                 this._onOpenStage(this, SceneUtil.STAGE_TYPE.TEST_2D);
@@ -106,7 +107,10 @@ public class StageBoardNodeScript : BoardNodeScript
             var script = GameObject.Instantiate(this._itemNodeScript.gameObject, this._itemNodeScript.gameObject.transform.parent).GetComponent<StageBoardItemNodeScript>();
             var script_create_desc = new StageBoardItemNodeScriptCreateDesc();
 
-            script_create_desc.name = DataUtil.GetText(DataUtil.MST_TEXT_ID.TEST_3D);
+            script_create_desc.onGetName = (owner) =>
+            {
+                return (DataUtil.GetText(DataUtil.MST_TEXT_ID.TEST_3D));
+            };
             script_create_desc.onClick = (owner) =>
             {
                 this._onOpenStage(this, SceneUtil.STAGE_TYPE.TEST_3D);
@@ -168,6 +172,22 @@ public class StageBoardNodeScript : BoardNodeScript
     protected override void _OnClose()
     {
         base._OnClose();
+
+        return;
+    }
+
+    /**
+     * @brief _ResetText関数
+     */
+    protected override void _ResetText()
+    {
+        base._ResetText();
+
+        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.STAGE));
+
+        foreach (var script in this._itemNodeScriptContainer) {
+            script.ResetText();
+        }
 
         return;
     }
