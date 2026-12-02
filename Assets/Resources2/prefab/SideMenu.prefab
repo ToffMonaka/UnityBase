@@ -3675,7 +3675,7 @@ MonoBehaviour:
   _infoStaffStageBoardNodeScript: {fileID: 6949755641856864459}
   _infoLicenseStageBoardNodeScript: {fileID: 360885297420845200}
   _infoPrivacyPolicyStageBoardNodeScript: {fileID: 2635189546901986422}
-  _exitStageBoardNodeScript: {fileID: 8902267072120178467}
+  _quitStageBoardNodeScript: {fileID: 8902267072120178467}
   _cheatStageBoardNodeScript: {fileID: 3157886590043718725}
 --- !u!1 &772803714812362562
 GameObject:
@@ -26932,7 +26932,7 @@ GameObject:
   - component: {fileID: 8619663823536565232}
   - component: {fileID: 680099103538303160}
   m_Layer: 5
-  m_Name: Detail
+  m_Name: Parameter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26985,7 +26985,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Detail
+  m_text: ()
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 12b706d2d2b991e4ca01aabce7a3708a, type: 2}
   m_sharedMaterial: {fileID: -1123169928492611049, guid: 12b706d2d2b991e4ca01aabce7a3708a, type: 2}
@@ -31643,7 +31643,7 @@ GameObject:
   - component: {fileID: 2080951796203141164}
   - component: {fileID: 7885146577695457214}
   m_Layer: 5
-  m_Name: Exit
+  m_Name: Quit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34473,7 +34473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToffMonaka.UnityBase.Scene.Ui.Menu.CheatStageItemNodeScript
   _nameText: {fileID: 3011402885326767584}
-  _detailText: {fileID: 680099103538303160}
+  _parameterText: {fileID: 680099103538303160}
 --- !u!114 &8481891759094257458
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35949,9 +35949,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8902267072120178467}
-        m_TargetAssemblyTypeName: ToffMonaka.UnityBase.Scene.Ui.Menu.Side.ExitStageNodeScript,
+        m_TargetAssemblyTypeName: ToffMonaka.UnityBase.Scene.SideMenu.QuitStageBoardNodeScript,
           Assembly-CSharp
-        m_MethodName: OnExitToggleValueChanged
+        m_MethodName: OnQuitToggleValueChanged
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -36862,7 +36862,7 @@ GameObject:
   - component: {fileID: 5151794045322505697}
   - component: {fileID: 8349165055376780880}
   m_Layer: 5
-  m_Name: ExitStageBoard
+  m_Name: QuitStageBoard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36909,8 +36909,8 @@ MonoBehaviour:
   _scrollRect: {fileID: 2061909373023698274}
   _backToTitleNameText: {fileID: 6197147810404834117}
   _backToTitleToggle: {fileID: 5712340652282580313}
-  _exitNameText: {fileID: 3822950649127261860}
-  _exitToggle: {fileID: 8899550937061560318}
+  _quitNameText: {fileID: 3822950649127261860}
+  _quitToggle: {fileID: 8899550937061560318}
   _okButtonNameText: {fileID: 4908074594860608703}
   _cancelButtonNameText: {fileID: 408584163436641224}
 --- !u!114 &5151794045322505697

@@ -147,17 +147,17 @@ public class SelectBoardNodeScript : BoardNodeScript
             this._itemNodeScriptContainer.Add(script);
         }
 
-        {// Exit ItemNodeScript Create
+        {// Quit ItemNodeScript Create
             var script = GameObject.Instantiate(this._itemNodeScript.gameObject, this._itemNodeScript.gameObject.transform.parent).GetComponent<SelectBoardItemNodeScript>();
             var script_create_desc = new SelectBoardItemNodeScriptCreateDesc();
 
             script_create_desc.onGetName = (owner) =>
             {
-                return (DataUtil.GetText(DataUtil.MST_TEXT_ID.EXIT));
+                return (DataUtil.GetText(DataUtil.MST_TEXT_ID.QUIT));
             };
             script_create_desc.onClick = (owner) =>
             {
-                this._onOpenStageBoard(this, SceneUtil.SIDE_MENU_STAGE_BOARD_TYPE.EXIT);
+                this._onOpenStageBoard(this, SceneUtil.SIDE_MENU_STAGE_BOARD_TYPE.QUIT);
 
                 return;
             };

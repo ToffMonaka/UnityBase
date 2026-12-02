@@ -1,6 +1,6 @@
 ﻿/**
  * @file
- * @brief ExitStageBoardNodeScriptファイル
+ * @brief QuitStageBoardNodeScriptファイル
  */
 
 using UnityEngine;
@@ -13,26 +13,26 @@ using ToffMonaka.UnityBase.Scene.TitleSubScene;
 namespace ToffMonaka {
 namespace UnityBase.Scene.SideMenu {
 /**
- * @brief ExitStageBoardNodeScriptCreateDescクラス
+ * @brief QuitStageBoardNodeScriptCreateDescクラス
  */
-public class ExitStageBoardNodeScriptCreateDesc : StageBoardNodeScriptCreateDesc
+public class QuitStageBoardNodeScriptCreateDesc : StageBoardNodeScriptCreateDesc
 {
 }
 
 /**
- * @brief ExitStageBoardNodeScriptクラス
+ * @brief QuitStageBoardNodeScriptクラス
  */
-public class ExitStageBoardNodeScript : StageBoardNodeScript
+public class QuitStageBoardNodeScript : StageBoardNodeScript
 {
     [SerializeField] private ScrollRect _scrollRect = null;
     [SerializeField] private TMP_Text _backToTitleNameText = null;
     [SerializeField] private Toggle _backToTitleToggle = null;
-    [SerializeField] private TMP_Text _exitNameText = null;
-    [SerializeField] private Toggle _exitToggle = null;
+    [SerializeField] private TMP_Text _quitNameText = null;
+    [SerializeField] private Toggle _quitToggle = null;
     [SerializeField] private TMP_Text _okButtonNameText = null;
     [SerializeField] private TMP_Text _cancelButtonNameText = null;
 
-    public new ExitStageBoardNodeScriptCreateDesc createDesc{get; private set;} = null;
+    public new QuitStageBoardNodeScriptCreateDesc createDesc{get; private set;} = null;
 
     /**
      * @brief _OnGetScriptType関数
@@ -40,7 +40,7 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
      */
     protected override ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE _OnGetScriptType()
     {
-        return ((ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE)SceneUtil.SCRIPT_TYPE.SIDE_MENU_EXIT_STAGE_BOARD_NODE);
+        return ((ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_TYPE)SceneUtil.SCRIPT_TYPE.SIDE_MENU_QUIT_STAGE_BOARD_NODE);
     }
 
     /**
@@ -49,7 +49,7 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
      */
     protected override SceneUtil.SIDE_MENU_BOARD_TYPE _OnGetBoardType()
     {
-        return (SceneUtil.SIDE_MENU_BOARD_TYPE.EXIT_STAGE);
+        return (SceneUtil.SIDE_MENU_BOARD_TYPE.QUIT_STAGE);
     }
 
     /**
@@ -67,7 +67,7 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
      */
     protected override SceneUtil.SIDE_MENU_STAGE_BOARD_TYPE _OnGetStageBoardType()
     {
-        return (SceneUtil.SIDE_MENU_STAGE_BOARD_TYPE.EXIT);
+        return (SceneUtil.SIDE_MENU_STAGE_BOARD_TYPE.QUIT);
     }
 
     /**
@@ -101,14 +101,6 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
             return (-1);
         }
 
-        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.EXIT));
-
-        this._backToTitleNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.BACK_TO_TITLE));
-        this._exitNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.EXIT));
-
-        this._okButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.OK));
-        this._cancelButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CANCEL));
-
         return (0);
     }
 
@@ -119,12 +111,12 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
     public override void SetCreateDesc(ToffMonaka.Tml.Scene.ScriptCreateDesc create_desc = null)
     {
         if (create_desc == null) {
-            this.SetCreateDesc(new ExitStageBoardNodeScriptCreateDesc());
+            this.SetCreateDesc(new QuitStageBoardNodeScriptCreateDesc());
 
             return;
         }
 
-	    this.createDesc = create_desc as ExitStageBoardNodeScriptCreateDesc;
+	    this.createDesc = create_desc as QuitStageBoardNodeScriptCreateDesc;
 
         base.SetCreateDesc(this.createDesc);
 
@@ -151,7 +143,7 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
         this._scrollRect.verticalNormalizedPosition = 1.0f;
 
         this._backToTitleToggle.SetIsOnWithoutNotify(false);
-        this._exitToggle.SetIsOnWithoutNotify(false);
+        this._quitToggle.SetIsOnWithoutNotify(false);
 
         return;
     }
@@ -167,13 +159,31 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
     }
 
     /**
+     * @brief _ResetText関数
+     */
+    protected override void _ResetText()
+    {
+        base._ResetText();
+
+        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.QUIT));
+
+        this._backToTitleNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.BACK_TO_TITLE));
+        this._quitNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.QUIT));
+
+        this._okButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.OK));
+        this._cancelButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CANCEL));
+
+        return;
+    }
+
+    /**
      * @brief OnBackToTitleToggleValueChanged関数
      * @param event_val (event_value)
      */
     public void OnBackToTitleToggleValueChanged(bool event_val)
     {
         if (this._backToTitleToggle.isOn) {
-            this._exitToggle.SetIsOnWithoutNotify(false);
+            this._quitToggle.SetIsOnWithoutNotify(false);
         }
 
         if (!this.IsControllable()) {
@@ -190,12 +200,12 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
     }
 
     /**
-     * @brief OnExitToggleValueChanged関数
+     * @brief OnQuitToggleValueChanged関数
      * @param event_val (event_value)
      */
-    public void OnExitToggleValueChanged(bool event_val)
+    public void OnQuitToggleValueChanged(bool event_val)
     {
-        if (this._exitToggle.isOn) {
+        if (this._quitToggle.isOn) {
             this._backToTitleToggle.SetIsOnWithoutNotify(false);
         }
 
@@ -203,7 +213,7 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
             return;
         }
 
-        if (this._exitToggle.isOn) {
+        if (this._quitToggle.isOn) {
             SceneUtil.GetManager().PlaySoundSe((int)SceneUtil.SOUND_SE_INDEX.OK2);
         } else {
             SceneUtil.GetManager().PlaySoundSe((int)SceneUtil.SOUND_SE_INDEX.CANCEL);
@@ -237,7 +247,7 @@ public class ExitStageBoardNodeScript : StageBoardNodeScript
 
                 return;
             });
-        } else if (this._exitToggle.isOn) {
+        } else if (this._quitToggle.isOn) {
             SceneUtil.GetManager().EndMainScene();
         } else {
             this._onCloseStageBoard(this);

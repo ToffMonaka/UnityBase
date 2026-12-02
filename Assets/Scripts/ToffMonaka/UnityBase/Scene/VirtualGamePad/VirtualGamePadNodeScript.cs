@@ -85,6 +85,8 @@ public class VirtualGamePadNodeScript : ToffMonaka.Tml.Scene.NodeScript
             return (-1);
         }
 
+        this._ResetUiMargin();
+
         this._cameraCursorNode.SetActive(false);
 
         return (0);
@@ -173,14 +175,24 @@ public class VirtualGamePadNodeScript : ToffMonaka.Tml.Scene.NodeScript
 
 		switch (notify_type) {
 		case (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.UI_MARGIN_UPDATE: {
-            var rect_transform = this._uiMarginNode.GetComponent<RectTransform>();
-
-            rect_transform.offsetMin = new Vector2(DataUtil.systemConfigFile.data.graphicUiMarginLeft, DataUtil.systemConfigFile.data.graphicUiMarginBottom);
-            rect_transform.offsetMax = new Vector2(-DataUtil.systemConfigFile.data.graphicUiMarginRight, -DataUtil.systemConfigFile.data.graphicUiMarginTop);
+            this._ResetUiMargin();
 
 			break;
 		}
 		}
+
+        return;
+    }
+
+    /**
+     * @brief _ResetUiMargin関数
+     */
+    protected virtual void _ResetUiMargin()
+    {
+        var rect_transform = this._uiMarginNode.GetComponent<RectTransform>();
+
+        rect_transform.offsetMin = new Vector2(DataUtil.systemConfigFile.data.graphicUiMarginLeft, DataUtil.systemConfigFile.data.graphicUiMarginBottom);
+        rect_transform.offsetMax = new Vector2(-DataUtil.systemConfigFile.data.graphicUiMarginRight, -DataUtil.systemConfigFile.data.graphicUiMarginTop);
 
         return;
     }

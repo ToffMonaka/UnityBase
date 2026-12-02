@@ -50,7 +50,7 @@ public static class SceneUtil
         SIDE_MENU_INFO_STAFF_STAGE_BOARD_NODE,
         SIDE_MENU_INFO_LICENSE_STAGE_BOARD_NODE,
         SIDE_MENU_INFO_PRIVACY_POLICY_STAGE_BOARD_NODE,
-        SIDE_MENU_EXIT_STAGE_BOARD_NODE,
+        SIDE_MENU_QUIT_STAGE_BOARD_NODE,
         SIDE_MENU_CHEAT_STAGE_BOARD_NODE,
         SIDE_MENU_CHEAT_STAGE_BOARD_ITEM_NODE,
         DIALOG_SYSTEM_NODE,
@@ -129,7 +129,7 @@ public static class SceneUtil
         INFO_STAFF_STAGE,
         INFO_LICENSE_STAGE,
         INFO_PRIVACY_POLICY_STAGE,
-        EXIT_STAGE,
+        QUIT_STAGE,
         CHEAT_STAGE,
 		COUNT
     }
@@ -155,7 +155,7 @@ public static class SceneUtil
         INFO_STAFF,
         INFO_LICENSE,
         INFO_PRIVACY_POLICY,
-        EXIT,
+        QUIT,
         CHEAT,
 		COUNT
     }

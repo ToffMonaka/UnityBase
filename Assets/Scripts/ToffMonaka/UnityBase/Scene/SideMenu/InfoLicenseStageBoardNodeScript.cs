@@ -3,6 +3,7 @@
  * @brief InfoLicenseStageBoardNodeScriptファイル
  */
 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -29,6 +30,8 @@ public class InfoLicenseStageBoardNodeScript : StageBoardNodeScript
     [SerializeField] private TMP_Text _cancelButtonNameText = null;
 
     public new InfoLicenseStageBoardNodeScriptCreateDesc createDesc{get; private set;} = null;
+
+    private List<GameObject> _messageNodeContainer = new();
 
     /**
      * @brief _OnGetScriptType関数
@@ -73,6 +76,8 @@ public class InfoLicenseStageBoardNodeScript : StageBoardNodeScript
     {
         base._OnAwake();
 
+        this._messageNode.SetActive(false);
+
         return;
     }
 
@@ -95,24 +100,6 @@ public class InfoLicenseStageBoardNodeScript : StageBoardNodeScript
     {
         if (base._OnCreate() < 0) {
             return (-1);
-        }
-
-        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.INFO) + " > " + DataUtil.GetText(DataUtil.MST_TEXT_ID.LICENSE));
-
-        this._cancelButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CANCEL));
-
-        this._messageNode.SetActive(false);
-
-        {// MessageNode Create
-            var txt_ary = LicenseMessageUtil.TEXT_ARRAY;
-
-            for (int txt_i = 0; txt_i < txt_ary.Length; ++txt_i) {
-                var txt = (txt_i <= 0) ? txt_ary[txt_i] : "\n" + txt_ary[txt_i];
-                var node = GameObject.Instantiate(this._messageNode, this._messageNode.transform.parent);
-
-                node.GetComponent<TMP_Text>().SetText(txt);
-                node.SetActive(true);
-            }
         }
 
         return (0);
@@ -167,6 +154,55 @@ public class InfoLicenseStageBoardNodeScript : StageBoardNodeScript
     protected override void _OnClose()
     {
         base._OnClose();
+
+        return;
+    }
+
+    /**
+     * @brief _ResetText関数
+     */
+    protected override void _ResetText()
+    {
+        base._ResetText();
+
+        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.INFO) + " > " + DataUtil.GetText(DataUtil.MST_TEXT_ID.LICENSE));
+
+        this._cancelButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CANCEL));
+
+        {// MessageNode Create
+            string[] txt_ary;
+
+		    switch (DataUtil.systemConfigFile.data.systemLanguageType) {
+		    case Util.LANGUAGE_TYPE.JAPANESE: {
+                txt_ary = LicenseMessageUtil.JAPANESE_TEXT_ARRAY;
+
+			    break;
+		    }
+		    default: {
+                txt_ary = LicenseMessageUtil.ENGLISH_TEXT_ARRAY;
+
+			    break;
+		    }
+		    }
+
+            foreach (var node in this._messageNodeContainer) {
+                node.SetActive(false);
+
+                GameObject.Destroy(node);
+            }
+
+            this._messageNodeContainer.Clear();
+
+            for (int txt_i = 0; txt_i < txt_ary.Length; ++txt_i) {
+                var txt = (txt_i <= 0) ? txt_ary[txt_i] : "\n" + txt_ary[txt_i];
+                var node = GameObject.Instantiate(this._messageNode, this._messageNode.transform.parent);
+
+                node.SetActive(true);
+                node.GetComponent<TMP_Text>().SetText(txt);
+
+                this._messageNodeContainer.Add(node);
+            }
+        }
 
         return;
     }

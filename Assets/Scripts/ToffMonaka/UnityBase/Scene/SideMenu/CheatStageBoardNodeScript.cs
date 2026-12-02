@@ -107,13 +107,6 @@ public class CheatStageBoardNodeScript : StageBoardNodeScript
             return (-1);
         }
 
-        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CHEAT));
-
-        this._commandNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.COMMAND));
-
-        this._okButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.OK));
-        this._cancelButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CANCEL));
-
         this._itemNodeScript.gameObject.SetActive(false);
 
         {// ItemNodeScript Create
@@ -129,9 +122,9 @@ public class CheatStageBoardNodeScript : StageBoardNodeScript
                 script_create_desc.onClick = (owner) =>
                 {
                     if (this._cheatCommand.GetCode().Length <= 0) {
-                        this.SetCheatCommand(CheatCommandUtil.ADD_CODE_TEXT_ARRAY[(int)owner.GetAddCodeType()] + ";");
+                        this.SetCheatCommand(CheatCommandUtil.ADD_CODE_NAME_ARRAY[(int)owner.GetAddCodeType()] + CheatCommandUtil.ADD_CODE_PARAMETER_ARRAY[(int)owner.GetAddCodeType()] + ";");
                     } else {
-                        this.SetCheatCommand(this._cheatCommand.GetCode() + " " + CheatCommandUtil.ADD_CODE_TEXT_ARRAY[(int)owner.GetAddCodeType()] + ";");
+                        this.SetCheatCommand(this._cheatCommand.GetCode() + " " + CheatCommandUtil.ADD_CODE_NAME_ARRAY[(int)owner.GetAddCodeType()] + CheatCommandUtil.ADD_CODE_PARAMETER_ARRAY[(int)owner.GetAddCodeType()] + ";");
                     }
 
                     return;
@@ -199,6 +192,23 @@ public class CheatStageBoardNodeScript : StageBoardNodeScript
     protected override void _OnClose()
     {
         base._OnClose();
+
+        return;
+    }
+
+    /**
+     * @brief _ResetText関数
+     */
+    protected override void _ResetText()
+    {
+        base._ResetText();
+
+        this._nameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CHEAT));
+
+        this._commandNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.COMMAND));
+
+        this._okButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.OK));
+        this._cancelButtonNameText.SetText(DataUtil.GetText(DataUtil.MST_TEXT_ID.CANCEL));
 
         return;
     }

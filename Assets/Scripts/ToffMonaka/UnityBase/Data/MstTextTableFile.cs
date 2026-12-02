@@ -173,7 +173,26 @@ public class MstTextTableFile : ToffMonaka.Tml.File
 
         this.readDesc.data.addressablesFlag = true;
 
-        return (this.Read());
+        var read_result_val = this.Read();
+
+        if (read_result_val < 0) {
+            return (read_result_val);
+        }
+
+		switch (DataUtil.systemConfigFile.data.systemLanguageType) {
+		case Util.LANGUAGE_TYPE.JAPANESE: {
+            this.data.entityArrayByMstTextId[(int)DataUtil.MST_TEXT_ID.JOIN_SPACE].text = "";
+
+			break;
+		}
+		default: {
+            this.data.entityArrayByMstTextId[(int)DataUtil.MST_TEXT_ID.JOIN_SPACE].text = " ";
+
+			break;
+		}
+		}
+
+        return (0);
     }
 }
 }

@@ -24,7 +24,7 @@ public class CheatStageBoardItemNodeScriptCreateDesc : ToffMonaka.Tml.Scene.Node
 public class CheatStageBoardItemNodeScript : ToffMonaka.Tml.Scene.NodeScript
 {
     [SerializeField] private TMP_Text _nameText = null;
-    [SerializeField] private TMP_Text _detailText = null;
+    [SerializeField] private TMP_Text _parameterText = null;
 
     public new CheatStageBoardItemNodeScriptCreateDesc createDesc{get; private set;} = null;
 
@@ -75,7 +75,7 @@ public class CheatStageBoardItemNodeScript : ToffMonaka.Tml.Scene.NodeScript
         this._onClick = this.createDesc.onClick;
 
         this._nameText.SetText(CheatCommandUtil.ADD_CODE_NAME_ARRAY[(int)this._addCodeType]);
-        this._detailText.SetText(CheatCommandUtil.ADD_CODE_TEXT_ARRAY[(int)this._addCodeType]);
+        this._parameterText.SetText(CheatCommandUtil.ADD_CODE_PARAMETER_ARRAY[(int)this._addCodeType]);
 
         return (0);
     }

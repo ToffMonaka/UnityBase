@@ -25,9 +25,9 @@ public static class CheatCommandUtil
         "DeleteData"
     };
 
-    public static readonly string[] ADD_CODE_TEXT_ARRAY = {
+    public static readonly string[] ADD_CODE_PARAMETER_ARRAY = {
         "",
-        "DeleteData()"
+        "()"
     };
 
     public static readonly CheatCommandUtil.ADD_CODE_TYPE[] FUNCTION_ADD_CODE_TYPE_ARRAY = {

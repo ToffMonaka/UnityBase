@@ -34,6 +34,7 @@ public static class DataUtil
         BACK_TO_TITLE,
         RESTART,
         EXIT,
+        QUIT,
         LANGUAGE,
         ENGLISH,
         JAPANESE,

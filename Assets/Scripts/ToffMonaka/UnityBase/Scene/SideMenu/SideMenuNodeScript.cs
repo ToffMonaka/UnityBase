@@ -35,7 +35,7 @@ public class SideMenuNodeScript : ToffMonaka.Tml.Scene.NodeScript
     [SerializeField] private InfoStaffStageBoardNodeScript _infoStaffStageBoardNodeScript = null;
     [SerializeField] private InfoLicenseStageBoardNodeScript _infoLicenseStageBoardNodeScript = null;
     [SerializeField] private InfoPrivacyPolicyStageBoardNodeScript _infoPrivacyPolicyStageBoardNodeScript = null;
-    [SerializeField] private ExitStageBoardNodeScript _exitStageBoardNodeScript = null;
+    [SerializeField] private QuitStageBoardNodeScript _quitStageBoardNodeScript = null;
     [SerializeField] private CheatStageBoardNodeScript _cheatStageBoardNodeScript = null;
 
     public new SideMenuNodeScriptCreateDesc createDesc{get; private set;} = null;
@@ -94,6 +94,8 @@ public class SideMenuNodeScript : ToffMonaka.Tml.Scene.NodeScript
         if (base._OnCreate() < 0) {
             return (-1);
         }
+
+        this._ResetUiMargin();
 
         this._backgroundImage.gameObject.SetActive(false);
 
@@ -296,9 +298,9 @@ public class SideMenuNodeScript : ToffMonaka.Tml.Scene.NodeScript
             script.Create(script_create_desc);
         }
 
-        {// ExitStageBoardNodeScript Create
-            var script = this._exitStageBoardNodeScript;
-            var script_create_desc = new ExitStageBoardNodeScriptCreateDesc();
+        {// QuitStageBoardNodeScript Create
+            var script = this._quitStageBoardNodeScript;
+            var script_create_desc = new QuitStageBoardNodeScriptCreateDesc();
 
             script_create_desc.onCloseStageBoard = (owner) =>
             {
@@ -386,14 +388,24 @@ public class SideMenuNodeScript : ToffMonaka.Tml.Scene.NodeScript
 
 		switch (notify_type) {
 		case (ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)Scene.SceneUtil.SCRIPT_NOTIFY_TYPE.UI_MARGIN_UPDATE: {
-            var rect_transform = this._uiMarginNode.GetComponent<RectTransform>();
-
-            rect_transform.offsetMin = new Vector2(DataUtil.systemConfigFile.data.graphicUiMarginLeft, DataUtil.systemConfigFile.data.graphicUiMarginBottom);
-            rect_transform.offsetMax = new Vector2(-DataUtil.systemConfigFile.data.graphicUiMarginRight, -DataUtil.systemConfigFile.data.graphicUiMarginTop);
+            this._ResetUiMargin();
 
 			break;
 		}
 		}
+
+        return;
+    }
+
+    /**
+     * @brief _ResetUiMargin関数
+     */
+    protected virtual void _ResetUiMargin()
+    {
+        var rect_transform = this._uiMarginNode.GetComponent<RectTransform>();
+
+        rect_transform.offsetMin = new Vector2(DataUtil.systemConfigFile.data.graphicUiMarginLeft, DataUtil.systemConfigFile.data.graphicUiMarginBottom);
+        rect_transform.offsetMax = new Vector2(-DataUtil.systemConfigFile.data.graphicUiMarginRight, -DataUtil.systemConfigFile.data.graphicUiMarginTop);
 
         return;
     }
@@ -419,7 +431,7 @@ public class SideMenuNodeScript : ToffMonaka.Tml.Scene.NodeScript
             this._infoStaffStageBoardNodeScript,
             this._infoLicenseStageBoardNodeScript,
             this._infoPrivacyPolicyStageBoardNodeScript,
-            this._exitStageBoardNodeScript,
+            this._quitStageBoardNodeScript,
             this._cheatStageBoardNodeScript
         };
 
@@ -465,7 +477,7 @@ public class SideMenuNodeScript : ToffMonaka.Tml.Scene.NodeScript
 		    SceneUtil.SIDE_MENU_BOARD_TYPE.INFO_STAFF_STAGE,
 		    SceneUtil.SIDE_MENU_BOARD_TYPE.INFO_LICENSE_STAGE,
 		    SceneUtil.SIDE_MENU_BOARD_TYPE.INFO_PRIVACY_POLICY_STAGE,
-		    SceneUtil.SIDE_MENU_BOARD_TYPE.EXIT_STAGE,
+		    SceneUtil.SIDE_MENU_BOARD_TYPE.QUIT_STAGE,
 		    SceneUtil.SIDE_MENU_BOARD_TYPE.CHEAT_STAGE
         };
 

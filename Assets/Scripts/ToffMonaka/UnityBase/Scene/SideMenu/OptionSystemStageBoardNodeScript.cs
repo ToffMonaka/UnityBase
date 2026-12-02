@@ -222,15 +222,13 @@ public class OptionSystemStageBoardNodeScript : StageBoardNodeScript
 
         SceneUtil.GetManager().PlaySoundSe((int)SceneUtil.SOUND_SE_INDEX.OK2);
 
-        if ((this._languageType != DataUtil.systemConfigFile.data.systemLanguageType)) {
-            DataUtil.systemConfigFile.data.systemLanguageType = this._languageType;
+        DataUtil.systemConfigFile.data.systemLanguageType = this._languageType;
 
-            //DataUtil.systemConfigFile.Write(true);
+        //DataUtil.systemConfigFile.Write(true);
 
-            DataUtil.mstTextTableFile.ReadForProject();
+        DataUtil.mstTextTableFile.ReadForProject();
 
-            SceneUtil.GetManager().NotifyToScript((ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)SceneUtil.SCRIPT_NOTIFY_TYPE.LANGUAGE_TYPE_UPDATE);
-        }
+        SceneUtil.GetManager().NotifyToScript((ToffMonaka.Tml.Scene.SceneUtil.SCRIPT_NOTIFY_TYPE)SceneUtil.SCRIPT_NOTIFY_TYPE.LANGUAGE_TYPE_UPDATE);
 
         this._onCloseStageBoard(this);
 
