@@ -224,7 +224,7 @@ public class OptionSystemStageBoardNodeScript : StageBoardNodeScript
 
         DataUtil.systemConfigFile.data.systemLanguageType = this._languageType;
 
-        //DataUtil.systemConfigFile.Write(true);
+        DataUtil.systemConfigFile.Write(true);
 
         DataUtil.mstTextTableFile.ReadForProject();
 

@@ -317,7 +317,7 @@ public class OptionSoundStageBoardNodeScript : StageBoardNodeScript
         DataUtil.systemConfigFile.data.soundBgmVolume = this._bgmVolume;
         DataUtil.systemConfigFile.data.soundSeVolume = this._seVolume;
 
-        //DataUtil.systemConfigFile.Write(true);
+        DataUtil.systemConfigFile.Write(true);
 
         this._onCloseStageBoard(this);
 

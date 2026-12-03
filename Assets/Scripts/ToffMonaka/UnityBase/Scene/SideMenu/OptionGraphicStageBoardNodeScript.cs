@@ -520,7 +520,7 @@ public class OptionGraphicStageBoardNodeScript : StageBoardNodeScript
         DataUtil.systemConfigFile.data.graphicUiMarginLeft = this._uiMarginLeft;
         DataUtil.systemConfigFile.data.graphicUiMarginRight = this._uiMarginRight;
 
-        //DataUtil.systemConfigFile.Write(true);
+        DataUtil.systemConfigFile.Write(true);
 
         SceneUtil.GetManager().SetGraphicVSyncFlag(DataUtil.systemConfigFile.data.graphicVSyncFlag);
         SceneUtil.GetManager().SetGraphicFrameRate(DataUtil.systemConfigFile.data.graphicFrameRate);
